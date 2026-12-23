@@ -1,0 +1,29 @@
+# SYNTHETIC DEMONSTRATION CONFIGURATION - not a plant operating envelope. Replace and approve before any plant use.
+synthetic: true
+note: Size classes for scenario studies. Recipe masses and blast scale with the vessel.
+presets:
+  pilot:
+    label: Pilot, 2.4 m x 4.5 m
+    geometry: {shell_inner_diameter_m: 2.4, shell_inner_length_m: 4.5, working_lining_m: 0.23, tuyere_count: 10, tuyeres_available: 10, tuyere_diameter_m: 0.038, mouth_length_m: 1.1, mouth_width_m: 0.9}
+    charge_scale: 0.115
+    flow_scale: 0.145
+  small:
+    label: Small, 3.05 m x 7.9 m (10 x 26 ft class)
+    geometry: {shell_inner_diameter_m: 3.05, shell_inner_length_m: 7.9, working_lining_m: 0.3, tuyere_count: 28, tuyeres_available: 27, tuyere_diameter_m: 0.0444, mouth_length_m: 1.8, mouth_width_m: 1.4}
+    charge_scale: 0.33
+    flow_scale: 0.4
+  standard:
+    label: Standard, 3.96 m x 9.14 m (13 x 30 ft class)
+    geometry: {shell_inner_diameter_m: 3.96, shell_inner_length_m: 9.14, working_lining_m: 0.38, tuyere_count: 42, tuyeres_available: 40, tuyere_diameter_m: 0.0508, mouth_length_m: 2.3, mouth_width_m: 1.7}
+    charge_scale: 0.64
+    flow_scale: 0.8
+  demo:
+    label: Demo, 4.40 m x 10.7 m
+    geometry: {shell_inner_diameter_m: 4.4, shell_inner_length_m: 10.7, working_lining_m: 0.38, tuyere_count: 46, tuyeres_available: 44, tuyere_diameter_m: 0.0508, mouth_length_m: 2.6, mouth_width_m: 1.9}
+    charge_scale: 1.0
+    flow_scale: 1.0
+  large:
+    label: Large, 4.57 m x 12.2 m (15 x 40 ft class)
+    geometry: {shell_inner_diameter_m: 4.57, shell_inner_length_m: 12.2, working_lining_m: 0.38, tuyere_count: 54, tuyeres_available: 52, tuyere_diameter_m: 0.054, mouth_length_m: 2.9, mouth_width_m: 2.0}
+    charge_scale: 1.26
+    flow_scale: 1.18

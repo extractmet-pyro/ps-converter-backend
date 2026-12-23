@@ -1,0 +1,228 @@
+{
+ "additionalProperties": false,
+ "properties": {
+  "event_type": {
+   "enum": [
+    "MATTE_CHARGE",
+    "FLUX_CHARGE",
+    "COOLANT_CHARGE",
+    "START_SLAG_BLOW",
+    "START_COPPER_BLOW",
+    "STOP_BLOW",
+    "INTERRUPT",
+    "SKIM",
+    "HOLD",
+    "TAP",
+    "SET_CONTROLS",
+    "TUYERE_PUNCH",
+    "SET_PERMISSIVE",
+    "SET_AUTO",
+    "SET_TUYERES"
+   ],
+   "title": "Event Type",
+   "type": "string"
+  },
+  "mass_kg": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Mass Kg"
+  },
+  "temperature_K": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Temperature K"
+  },
+  "assay_mass_fraction": {
+   "anyOf": [
+    {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Assay Mass Fraction"
+  },
+  "material": {
+   "anyOf": [
+    {
+     "maxLength": 40,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Material"
+  },
+  "fraction": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Fraction"
+  },
+  "flow_nm3min": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Flow Nm3Min"
+  },
+  "o2_fraction": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "O2 Fraction"
+  },
+  "flux_kgmin": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Flux Kgmin"
+  },
+  "coolant_kgmin": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Coolant Kgmin"
+  },
+  "permissive": {
+   "anyOf": [
+    {
+     "enum": [
+      "acid_plant",
+      "hood",
+      "interlocks"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Permissive"
+  },
+  "value": {
+   "anyOf": [
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Value"
+  },
+  "count": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Count"
+  },
+  "event_time": {
+   "anyOf": [
+    {
+     "maxLength": 40,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Event Time"
+  },
+  "reason": {
+   "default": "",
+   "maxLength": 200,
+   "title": "Reason",
+   "type": "string"
+  },
+  "expected_version": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Expected Version"
+  },
+  "idempotency_key": {
+   "anyOf": [
+    {
+     "maxLength": 80,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Idempotency Key"
+  }
+ },
+ "required": [
+  "event_type"
+ ],
+ "title": "EventIn",
+ "type": "object"
+}

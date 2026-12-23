@@ -1,0 +1,22 @@
+# SYNTHETIC DEMONSTRATION CONFIGURATION - not a plant operating envelope. Replace and approve before any plant use.
+synthetic: true
+limits:
+  blast_flow_nm3min: {min: 300, max: 800, ramp_per_min: 60, unit: Nm3/min, critical: true, status: demo-unapproved}
+  o2_fraction: {min: 0.21, max: 0.29, ramp_per_min: 0.01, unit: mol frac, critical: true, status: demo-unapproved}
+  flux_rate_kgmin: {min: 0, max: 260, ramp_per_min: 80, unit: kg/min, critical: false, status: demo-unapproved}
+  coolant_rate_kgmin: {min: 0, max: 450, ramp_per_min: 120, unit: kg/min, critical: false, status: demo-unapproved}
+  bath_temperature_K: {min: 1433, max: 1553, unit: K, critical: true, status: demo-unapproved}
+  fill_fraction: {max: 0.62, unit: '-', critical: true, status: demo-unapproved}
+  blast_pressure_kPa_g: {max: 135, unit: kPa g, critical: true, status: demo-unapproved}
+  magnetite_pct: {max: 28, unit: wt%, critical: false, status: demo-unapproved}
+  acid_plant: {max_flow_nm3min: 1700, min_so2_pct: 3.0, max_so2_pct: 14.0, min_o2_pct: 4.0, unit: wet basis, critical: true, status: demo-unapproved}
+  max_feed_moisture_pct: {max: 3.0, unit: wt%, critical: true, status: demo-unapproved}
+alarms:
+  temp_high_K: 1543
+  temp_low_K: 1433
+  magnetite_high_pct: 26
+  shell_high_K: 623
+  o2_slip_high_pct: 6.0
+  residual_pct: 0.1
+  accretion_high: 0.65
+  fill_high: 0.58

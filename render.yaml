@@ -1,0 +1,26 @@
+# Render Blueprint for the API. Plan names were checked against render.com/docs/blueprint-spec on 2026-12-22; confirm before deploying.
+services:
+  - type: web
+    name: ps-converter-backend
+    runtime: python
+    plan: 1c-2g                 # 'free' (0.1 CPU) starts, but simulation and MPC are very slow on it
+    numInstances: 1             # live batches are held in one process; do not scale out
+    buildCommand: pip install -r requirements.txt -c constraints.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: APP_MODE
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false             # exact frontend URL, e.g. https://ps-converter-frontend.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ps-converter-db
+          property: connectionString
+databases:
+  - name: ps-converter-db
+    plan: 0.1c-256mb            # 'free' databases expire 30 days after creation and have no backups

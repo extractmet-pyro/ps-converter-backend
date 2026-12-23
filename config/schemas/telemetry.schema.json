@@ -1,0 +1,250 @@
+{
+ "$defs": {
+  "TelemetryRow": {
+   "additionalProperties": false,
+   "properties": {
+    "time_s": {
+     "minimum": 0,
+     "title": "Time S",
+     "type": "number"
+    },
+    "event": {
+     "default": "",
+     "enum": [
+      "",
+      "MATTE_CHARGE",
+      "FLUX_CHARGE",
+      "COOLANT_CHARGE",
+      "SLAG_BLOW",
+      "COPPER_BLOW",
+      "BLOW_STOP",
+      "SKIM",
+      "HOLD",
+      "TAP"
+     ],
+     "title": "Event",
+     "type": "string"
+    },
+    "mass_kg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Mass Kg"
+    },
+    "material": {
+     "default": "",
+     "title": "Material",
+     "type": "string"
+    },
+    "Cu": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Cu"
+    },
+    "Fe": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fe"
+    },
+    "S": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "S"
+    },
+    "temperature_K": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Temperature K"
+    },
+    "fraction": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fraction"
+    },
+    "blast_nm3min": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Blast Nm3Min"
+    },
+    "o2_fraction": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "O2 Fraction"
+    },
+    "flux_kgmin": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Flux Kgmin"
+    },
+    "coolant_kgmin": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Coolant Kgmin"
+    },
+    "so2_pct": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "So2 Pct"
+    },
+    "o2_pct": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "O2 Pct"
+    },
+    "bath_T_K": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Bath T K"
+    },
+    "fe_lab_pct": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fe Lab Pct"
+    },
+    "sample_time_s": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sample Time S"
+    },
+    "quality": {
+     "default": "GOOD",
+     "enum": [
+      "",
+      "GOOD",
+      "UNCERTAIN",
+      "BAD",
+      "STALE",
+      "MISSING"
+     ],
+     "title": "Quality",
+     "type": "string"
+    }
+   },
+   "required": [
+    "time_s"
+   ],
+   "title": "TelemetryRow",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "rows": {
+   "items": {
+    "$ref": "#/$defs/TelemetryRow"
+   },
+   "maxItems": 5000,
+   "title": "Rows",
+   "type": "array"
+  }
+ },
+ "required": [
+  "rows"
+ ],
+ "title": "TelemetryIn",
+ "type": "object"
+}

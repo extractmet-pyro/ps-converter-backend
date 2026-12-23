@@ -1,0 +1,161 @@
+# SYNTHETIC DEMONSTRATION CONFIGURATION - not a plant operating envelope. Replace and approve before any plant use.
+synthetic: true
+trace_elements:
+  available: false
+  reason: No partition, volatilisation or dust data supplied for As, Sb, Bi, Pb, Zn, Ni, Co, Ag, Au
+materials:
+  matte_demo:
+    name: Molten matte, 58 % Cu
+    kind: molten_matte
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0
+    assay_pct: {Cu: 58.0, Fe: 16.9, S: 22.6}
+    assay_sigma_pct: 0.5
+    temperature_K: 1488.0
+    stages:
+    - IDLE
+    - MATTE_CHARGE
+    - SKIM
+    - HOLD
+    synthetic: true
+    reference_state: elements at 298.15 K
+  matte_low:
+    name: Molten matte, 45 % Cu
+    kind: molten_matte
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0
+    assay_pct: {Cu: 45.0, Fe: 27.0, S: 24.6}
+    assay_sigma_pct: 0.5
+    temperature_K: 1463.0
+    stages:
+    - IDLE
+    - MATTE_CHARGE
+    - SKIM
+    - HOLD
+    synthetic: true
+    reference_state: elements at 298.15 K
+  matte_high:
+    name: Molten matte, 68 % Cu
+    kind: molten_matte
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0
+    assay_pct: {Cu: 68.0, Fe: 8.4, S: 21.2}
+    assay_sigma_pct: 0.5
+    temperature_K: 1483.0
+    stages:
+    - IDLE
+    - MATTE_CHARGE
+    - SKIM
+    - HOLD
+    synthetic: true
+    reference_state: elements at 298.15 K
+  silica_flux:
+    name: Silica flux
+    kind: flux
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 1.0
+    assay_pct: {SiO2: 92.0, Al2O3: 3.5, CaO: 1.5, MgO: 0.5, FeO: 2.5}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    - HOLD
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 20
+  silica_flux_low:
+    name: Silica flux, low grade
+    kind: flux
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 1.5
+    assay_pct: {SiO2: 80.0, Al2O3: 8.0, CaO: 5.0, MgO: 2.0, FeO: 5.0}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    - HOLD
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 20
+  copper_scrap:
+    name: Clean copper scrap
+    kind: coolant
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0.0
+    assay_pct: {Cu: 100.0}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    - COPPER_BLOW
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 150
+  solid_returns:
+    name: Approved ladle-skull returns
+    kind: coolant
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0.3
+    assay_pct: {Cu2S: 62.0, FeS: 14.0, FeO: 12.0, Fe3O4: 5.0, SiO2: 5.0, Cu2O: 2.0}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 80
+  cold_matte:
+    name: Solidified matte
+    kind: coolant
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0.1
+    assay_pct: {Cu2S: 73.0, FeS: 22.5, Fe3O4: 4.5}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 60
+  converter_slag_return:
+    name: Converter slag returns
+    kind: coolant
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0.5
+    assay_pct: {FeO: 46.0, Fe3O4: 20.0, SiO2: 24.5, Cu2O: 3.0, Cu2S: 5.5, FeS: 1.0}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - MATTE_CHARGE
+    - SLAG_BLOW
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 60
+  anode_slag:
+    name: Anode-furnace slag (optional)
+    kind: coolant
+    lot: DEMO-LOT
+    basis: dry
+    moisture_pct: 0.5
+    assay_pct: {Cu2O: 40.0, Cu: 25.0, FeO: 12.0, SiO2: 20.0, Fe3O4: 3.0}
+    assay_sigma_pct: 0.5
+    temperature_K: 303.15
+    stages:
+    - SLAG_BLOW
+    synthetic: true
+    reference_state: elements at 298.15 K
+    particle_mm: 60

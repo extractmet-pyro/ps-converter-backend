@@ -1,0 +1,64 @@
+{
+ "uptake_hybrid": {
+  "file": "uptake_hybrid.json",
+  "sha256": "15beb0ec5dcbbd199d624325589a29ddbfca970c7f21cfaf583130205e4e0c36",
+  "version": "1.1.0",
+  "trained": "2026-12-22T18:20:06+00:00",
+  "synthetic": true,
+  "approved_for": [
+   "SIMULATION",
+   "REPLAY"
+  ],
+  "metrics": {
+   "test_batches": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+   ],
+   "n_train": 13798,
+   "n_test": 4649,
+   "mae_ln_util": 0.01927583863218603,
+   "rmse_ln_util": 0.024629242064940136,
+   "bias_ln_util": 0.00583266876216983,
+   "rmse_no_model": 0.22875294736081805,
+   "coverage80": 0.7702731770273177,
+   "coverage80_by_stage": {
+    "COPPER_BLOW": 0.770232925384919,
+    "SLAG_BLOW": 0.7703213610586012
+   }
+  },
+  "card": {
+   "purpose": "Bounded multiplier on oxygen uptake inside the conservative model",
+   "target": "ln(uptake multiplier)",
+   "training": "Gradient boosting, 60/20/20 chronological split by whole batch",
+   "limits": "Synthetic data only. No industrial performance is implied.",
+   "fallback": "Physics-only when out of distribution, stale or hash mismatch",
+   "cap": "|ln m| <= 0.35"
+  }
+ },
+ "endpoint_ml_only": {
+  "file": "endpoint_ml_only.json",
+  "sha256": "c7ca95658b05335e8718e382a92e05ec215fbd3b96f7146598c36cd8eb012d49",
+  "version": "1.1.0",
+  "trained": "2026-12-22T18:20:06+00:00",
+  "synthetic": true,
+  "approved_for": [
+   "SIMULATION",
+   "REPLAY"
+  ],
+  "metrics": {},
+  "card": {
+   "purpose": "ML-only remaining-time baseline, for comparison only",
+   "limits": "Synthetic data only"
+  }
+ }
+}

@@ -1,0 +1,485 @@
+{
+ "checked": "2026-12-22",
+ "model": "ps-core-1.1.0",
+ "ranges": [
+  {
+   "key": "eta_slag",
+   "name": "O2 uptake, slag blow",
+   "unit": "%",
+   "low": 90,
+   "high": 95,
+   "src": [
+    "lennartsson",
+    "tan"
+   ],
+   "note": "Plant estimates and model assumptions",
+   "model": [
+    91.85166112034095
+   ],
+   "status": "inside",
+   "sources": [
+    "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013",
+    "Tan P., PS Converting Centennial, TMS 2009, 273-295"
+   ],
+   "access": [
+    "full",
+    "extract"
+   ]
+  },
+  {
+   "key": "eta_copper",
+   "name": "O2 uptake, copper blow",
+   "unit": "%",
+   "low": 75,
+   "high": 90,
+   "src": [
+    "lennartsson",
+    "tan",
+    "aminizadeh"
+   ],
+   "note": "Plant estimate and model assumptions",
+   "model": [
+    85.53604961678292
+   ],
+   "status": "inside",
+   "sources": [
+    "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013",
+    "Tan P., PS Converting Centennial, TMS 2009, 273-295",
+    "Aminizadeh and Mansouri, Proc. IMechE E 221 (2007) 129-138"
+   ],
+   "access": [
+    "full",
+    "extract",
+    "extract"
+   ]
+  },
+  {
+   "key": "blister_s",
+   "name": "Blister S",
+   "unit": "wt%",
+   "low": 0.01,
+   "high": 0.03,
+   "src": [
+    "lennartsson",
+    "emc"
+   ],
+   "note": "0.023 at the plant cycle",
+   "model": [
+    0.02503160054452889
+   ],
+   "status": "inside",
+   "sources": [
+    "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013",
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "full",
+    "extract"
+   ]
+  },
+  {
+   "key": "blister_o",
+   "name": "Blister O",
+   "unit": "wt%",
+   "low": 0.3,
+   "high": 0.5,
+   "src": [
+    "emc"
+   ],
+   "note": "Textbook",
+   "model": [
+    0.380785739555497
+   ],
+   "status": "inside",
+   "sources": [
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "fe_sio2",
+   "name": "Fe/SiO2 of skimmed slag",
+   "unit": "-",
+   "low": 1.4,
+   "high": 2.5,
+   "src": [
+    "cardona",
+    "rebolledo"
+   ],
+   "note": "Practice range; 1.6-1.8 is one optimum and one plant ran near 1.04",
+   "model": [
+    2.002845902054924,
+    2.0893284027611068,
+    2.3814565289201473
+   ],
+   "status": "inside",
+   "sources": [
+    "Cardona N. et al., JOM 64 (2012) 546-550",
+    "Rebolledo S. et al., Molten Slags, Fluxes and Salts 2000, paper 168"
+   ],
+   "access": [
+    "extract",
+    "full"
+   ]
+  },
+  {
+   "key": "fe3o4",
+   "name": "Fe3O4 in skimmed slag",
+   "unit": "wt%",
+   "low": 13.0,
+   "high": 25.4,
+   "src": [
+    "tan"
+   ],
+   "note": "Three plant samples",
+   "model": [
+    11.501174373845513,
+    14.789026914404198,
+    20.85595667062464
+   ],
+   "status": "partly inside",
+   "sources": [
+    "Tan P., PS Converting Centennial, TMS 2009, 273-295"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "cu_slag",
+   "name": "Cu in slag-blow slag",
+   "unit": "wt%",
+   "low": 2.0,
+   "high": 8.0,
+   "src": [
+    "ms169",
+    "lennartsson"
+   ],
+   "note": "6.1 at the plant cycle",
+   "model": [
+    3.126423093316616,
+    3.3842089717869266,
+    1.905923050992547
+   ],
+   "status": "partly inside",
+   "sources": [
+    "Copper content of slag in a PS converter, Molten Slags 2000, paper 169",
+    "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013"
+   ],
+   "access": [
+    "extract",
+    "full"
+   ]
+  },
+  {
+   "key": "q_tuyere",
+   "name": "Blast per open tuyere",
+   "unit": "Nm3/min",
+   "low": 11.7,
+   "high": 15.7,
+   "src": [
+    "emc"
+   ],
+   "note": "Derived from survey blast and tuyere counts",
+   "model": [
+    14.090909090909092,
+    15.0
+   ],
+   "status": "inside",
+   "sources": [
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "blast",
+   "name": "Blast rate",
+   "unit": "Nm3/min",
+   "low": 600,
+   "high": 850,
+   "src": [
+    "emc",
+    "lennartsson"
+   ],
+   "note": "Large converters",
+   "model": [
+    620.0,
+    660.0
+   ],
+   "status": "inside",
+   "sources": [
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9",
+    "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013"
+   ],
+   "access": [
+    "extract",
+    "full"
+   ]
+  },
+  {
+   "key": "enrichment",
+   "name": "Blast O2",
+   "unit": "%",
+   "low": 21,
+   "high": 28,
+   "src": [
+    "emc"
+   ],
+   "note": "Conventional tuyeres",
+   "model": [
+    22.5,
+    25.0
+   ],
+   "status": "inside",
+   "sources": [
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "t_mean",
+   "name": "Mean blowing temperature",
+   "unit": "C",
+   "low": 1180,
+   "high": 1250,
+   "src": [
+    "cardona",
+    "emc"
+   ],
+   "note": "Advised and patent ranges",
+   "model": [
+    1245.7876471594561,
+    1248.0856916368944
+   ],
+   "status": "inside",
+   "sources": [
+    "Cardona N. et al., JOM 64 (2012) 546-550",
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "extract",
+    "extract"
+   ]
+  },
+  {
+   "key": "so2",
+   "name": "SO2 after the hood, blowing",
+   "unit": "vol%",
+   "low": 8,
+   "high": 10,
+   "src": [
+    "emc"
+   ],
+   "note": "After cooling and dust removal",
+   "model": [
+    6.358401203351198,
+    9.444797239305665
+   ],
+   "status": "partly inside",
+   "sources": [
+    "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "mu_1250",
+   "name": "Slag viscosity at 1250 C, no solids",
+   "unit": "Pa s",
+   "low": 0.06,
+   "high": 0.1,
+   "src": [
+    "viscosity"
+   ],
+   "note": "About 0.08 for synthetic fayalite; band is plus or minus 25 %",
+   "model": [
+    0.07597778555924363
+   ],
+   "status": "inside",
+   "sources": [
+    "Fayalite slag viscosity, Metall. Mater. Trans. B, 2025"
+   ],
+   "access": [
+    "extract"
+   ]
+  },
+  {
+   "key": "dh_fes",
+   "name": "Heat of FeS + 1.5 O2, 1500 K",
+   "unit": "MJ/kmol",
+   "low": -485.5,
+   "high": -439.3,
+   "src": [
+    "manriquez"
+   ],
+   "note": "-462.4 used in a CFD model, temperature not stated; band is plus or minus 5 %",
+   "model": [
+    -483.7860751796875
+   ],
+   "status": "inside",
+   "sources": [
+    "Manríquez et al., Chem. Eng. Trans. 57 (2017) 1255-1260"
+   ],
+   "access": [
+    "full"
+   ]
+  },
+  {
+   "key": "dh_cu2s",
+   "name": "Heat of Cu2S + O2, 1500 K",
+   "unit": "MJ/kmol",
+   "low": -228.2,
+   "high": -206.4,
+   "src": [
+    "manriquez"
+   ],
+   "note": "-217.3 used in a CFD model, temperature not stated; band is plus or minus 5 %",
+   "model": [
+    -223.01322875520833
+   ],
+   "status": "inside",
+   "sources": [
+    "Manríquez et al., Chem. Eng. Trans. 57 (2017) 1255-1260"
+   ],
+   "access": [
+    "full"
+   ]
+  }
+ ],
+ "sources": {
+  "lennartsson": {
+   "cite": "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013",
+   "url": "https://www.diva-portal.org/smash/get/diva2:998911/FULLTEXT01.pdf",
+   "access": "full"
+  },
+  "rebolledo": {
+   "cite": "Rebolledo S. et al., Molten Slags, Fluxes and Salts 2000, paper 168",
+   "url": "https://www.pyro.co.za/MoltenSlags2000/pdfs/168.pdf",
+   "access": "full"
+  },
+  "manriquez": {
+   "cite": "Manríquez et al., Chem. Eng. Trans. 57 (2017) 1255-1260",
+   "url": "https://www.cetjournal.it/index.php/cet/article/view/CET1757210",
+   "access": "full"
+  },
+  "tan": {
+   "cite": "Tan P., PS Converting Centennial, TMS 2009, 273-295",
+   "url": "https://www.researchgate.net/publication/289619245_Applications_of_thermo-chemical_and_thermo-physical_modeling_in_the_copper_converter_industries",
+   "access": "extract"
+  },
+  "aminizadeh": {
+   "cite": "Aminizadeh and Mansouri, Proc. IMechE E 221 (2007) 129-138",
+   "url": "https://doi.org/10.1243/09544089JPME118",
+   "access": "extract"
+  },
+  "cardona": {
+   "cite": "Cardona N. et al., JOM 64 (2012) 546-550",
+   "url": "https://doi.org/10.1007/s11837-012-0329-x",
+   "access": "extract"
+  },
+  "ms169": {
+   "cite": "Copper content of slag in a PS converter, Molten Slags 2000, paper 169",
+   "url": "https://www.pyro.co.za/MoltenSlags2000/pdfs/169.pdf",
+   "access": "extract"
+  },
+  "emc": {
+   "cite": "Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9",
+   "url": "https://www.sciencedirect.com/book/monograph/9780128218754/extractive-metallurgy-of-copper",
+   "access": "extract"
+  },
+  "bustos": {
+   "cite": "Bustos, Brimacombe and Richards, Can. Metall. Q. 27 (1988) 7-21, read through a secondary extract",
+   "url": "https://doi.org/10.1179/cmq.1988.27.1.7",
+   "access": "extract"
+  },
+  "aguilera": {
+   "cite": "Aguilera et al., Int. J. Mod. Nonlinear Theory Appl., 2014",
+   "url": "https://file.scirp.org/Html/6-2340157_52821.htm",
+   "access": "extract"
+  },
+  "viscosity": {
+   "cite": "Fayalite slag viscosity, Metall. Mater. Trans. B, 2025",
+   "url": "https://doi.org/10.1007/s11663-025-03828-w",
+   "access": "extract"
+  }
+ },
+ "unsupported": [
+  "NTU exponents and activation energy",
+  "Path weights for Cu2S, FeO and dissolved oxygen",
+  "Magnetite, exchange, desulfurisation, flux and coolant rate constants",
+  "Resting entrainment and settling time",
+  "Activity coefficient of FeO",
+  "Magnetite solubility and liquidus",
+  "MgO solubility and wear rate",
+  "Brick conductivity and bath-side heat transfer",
+  "Hood capture and dust load",
+  "Heat and entropy of liquid Cu2S"
+ ],
+ "plant_cycle": {
+  "heat_budget": {
+   "released_GJ": 369.58498388654806,
+   "heating_blast_GJ": 353.4302294076052,
+   "losses_GJ": 17.90996325,
+   "left_GJ": -1.7552087710571662,
+   "cold_charge_needs_GJ": 85.25441223877189,
+   "note": "Losses are the model's 1.13 MW from mouth and lining. Blast enters at 338 K."
+  },
+  "name": "Published charge 860, copper blow",
+  "source": {
+   "cite": "Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013",
+   "url": "https://www.diva-portal.org/smash/get/diva2:998911/FULLTEXT01.pdf",
+   "access": "full"
+  },
+  "white_metal_sulfur_share": 0.929678789029463,
+  "implied_eff_pct": [
+   73.71817869470136,
+   79.29424610371004
+  ],
+  "blister_t": 322,
+  "runs": {
+   "all_cu_as_cu2s": {
+    "cu2s_share": 1.0,
+    "blast_nm3": 202400.0,
+    "plant_blast_nm3": 211327,
+    "error_pct": -4.224259086628779,
+    "minutes": 253.0,
+    "eff_pct": 84.0948686111659,
+    "T_start": 1222.5109823754356,
+    "T_max": 1242.8064097955707,
+    "T_end": 1085.7532164381646,
+    "blister_t": 317.33183666932223,
+    "O_pct": 0.2575665164996934,
+    "cold_t": 115.0
+   },
+   "sulfur_as_assayed": {
+    "cu2s_share": 0.929678789029463,
+    "blast_nm3": 189200.0,
+    "plant_blast_nm3": 211327,
+    "error_pct": -10.470503059239944,
+    "minutes": 236.5,
+    "eff_pct": 83.75381095838512,
+    "T_start": 1222.668252297669,
+    "T_max": 1242.7015547063843,
+    "T_end": 1083.1099921946166,
+    "blister_t": 304.9134566326842,
+    "O_pct": 0.27126457069581006,
+    "cold_t": 115.0
+   }
+  },
+  "assumptions": [
+   "Vessel size is not reported; the 'large' preset was used",
+   "Starting temperature 1220 C is assumed",
+   "All matte copper reaches the copper blow",
+   "Cold charge is treated as clean copper in eleven equal loads",
+   "Pb, Zn, residual slag and the 7 t of copper-blow slag are ignored",
+   "The slag blows were not compared because matte Fe and S were not reported"
+  ]
+ }
+}

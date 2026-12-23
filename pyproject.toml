@@ -1,0 +1,8 @@
+[project]
+name = "ps-converter-backend"
+version = "1.1.0"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

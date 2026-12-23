@@ -1,0 +1,32 @@
+# SYNTHETIC DEMONSTRATION CONFIGURATION - not a plant operating envelope. Replace and approve before any plant use.
+horizon_blocks: 4
+block_min:
+- 4
+- 6
+- 8
+- 12
+internal_dt_s: 20.0
+deadline_s: 25.0
+max_iter: 16
+scenarios:
+- {name: nominal, util: 1.0, loss: 1.0, weight: 0.5}
+- {name: low_uptake, util: 0.93, loss: 1.08, weight: 0.25}
+- {name: high_uptake, util: 1.06, loss: 0.94, weight: 0.25}
+temp_margin_K: 6.0
+terminal_T_band_K: 35.0
+weights:
+  temperature: 1.0
+  progress: 1.6
+  ratio: 0.7
+  cu_loss: 0.8
+  o2: 0.1
+  flux: 0.05
+  move: 0.12
+  slack: 50.0
+  overblow: 3.0
+  gas: 0.3
+scales:
+  temperature_K: 15.0
+  ratio: 0.06
+  fe_pct: 2.0
+  cu_loss_kg: 400.0

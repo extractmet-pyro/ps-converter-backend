@@ -1,0 +1,543 @@
+synthetic: true
+time_base: UTC event time and receipt time are stored separately; local time is display
+  only
+quality_codes:
+- GOOD
+- UNCERTAIN
+- BAD
+- STALE
+- MISSING
+tags:
+- tag_id: BATCH_ID
+  description: Batch identifier
+  equipment: Converter
+  dtype: str
+  unit: '-'
+  range: ''
+  sampling: event
+  source: MES
+  stale_timeout_s: 60
+  required_stage: all
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: LADLE_ID
+  description: Matte ladle identifier
+  equipment: Ladle crane
+  dtype: str
+  unit: '-'
+  range: ''
+  sampling: event
+  source: MES
+  stale_timeout_s: 60
+  required_stage: MATTE_CHARGE
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: WI-101
+  description: Net matte mass per ladle
+  equipment: Ladle crane scale
+  dtype: float
+  unit: kg
+  range: 0-60000
+  sampling: event
+  source: Scale
+  stale_timeout_s: 60
+  required_stage: MATTE_CHARGE
+  calibration: 6 months
+  delay_s: 0
+  required: true
+- tag_id: TI-101
+  description: Matte temperature at charge
+  equipment: Ladle
+  dtype: float
+  unit: K
+  range: 1373-1623
+  sampling: event
+  source: Dip thermocouple
+  stale_timeout_s: 900
+  required_stage: MATTE_CHARGE
+  calibration: per dip
+  delay_s: 0
+  required: true
+- tag_id: AI-101A
+  description: Matte Cu assay
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 30-80
+  sampling: sample
+  source: LIMS
+  stale_timeout_s: 3600
+  required_stage: MATTE_CHARGE
+  calibration: CRM weekly
+  delay_s: 720
+  required: true
+- tag_id: AI-101B
+  description: Matte Fe assay
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 0-45
+  sampling: sample
+  source: LIMS
+  stale_timeout_s: 3600
+  required_stage: all
+  calibration: CRM weekly
+  delay_s: 720
+  required: true
+- tag_id: AI-101C
+  description: Matte S assay
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 15-30
+  sampling: sample
+  source: LIMS
+  stale_timeout_s: 3600
+  required_stage: MATTE_CHARGE
+  calibration: CRM weekly
+  delay_s: 720
+  required: true
+- tag_id: WI-201
+  description: Silica flux rate
+  equipment: Flux belt
+  dtype: float
+  unit: kg/min
+  range: 0-300
+  sampling: 5 s
+  source: Belt scale
+  stale_timeout_s: 60
+  required_stage: SLAG_BLOW
+  calibration: 3 months
+  delay_s: 0
+  required: true
+- tag_id: AI-201
+  description: Flux SiO2 assay
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 60-99
+  sampling: lot
+  source: LIMS
+  stale_timeout_s: 604800
+  required_stage: SLAG_BLOW
+  calibration: CRM weekly
+  delay_s: 0
+  required: true
+- tag_id: WI-202
+  description: Coolant / returns rate
+  equipment: Coolant feeder
+  dtype: float
+  unit: kg/min
+  range: 0-450
+  sampling: 5 s
+  source: Belt scale
+  stale_timeout_s: 60
+  required_stage: BLOW
+  calibration: 3 months
+  delay_s: 0
+  required: true
+- tag_id: FI-301
+  description: Blast air flow (dry, 273.15 K, 101325 Pa)
+  equipment: Blower
+  dtype: float
+  unit: Nm3/min
+  range: 0-900
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 2
+  required: true
+- tag_id: FI-302
+  description: Added industrial oxygen flow
+  equipment: Oxygen plant
+  dtype: float
+  unit: Nm3/min
+  range: 0-120
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 2
+  required: true
+- tag_id: AI-302
+  description: Industrial oxygen purity
+  equipment: Oxygen plant
+  dtype: float
+  unit: mol frac
+  range: 0.85-1
+  sampling: 60 s
+  source: DCS
+  stale_timeout_s: 600
+  required_stage: BLOW
+  calibration: 3 months
+  delay_s: 10
+  required: true
+- tag_id: PI-301
+  description: Blast pressure (gauge)
+  equipment: Bustle main
+  dtype: float
+  unit: kPa
+  range: 0-200
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 1
+  required: true
+- tag_id: TI-301
+  description: Blast temperature
+  equipment: Bustle main
+  dtype: float
+  unit: K
+  range: 280-600
+  sampling: 30 s
+  source: DCS
+  stale_timeout_s: 120
+  required_stage: BLOW
+  calibration: 12 months
+  delay_s: 5
+  required: true
+- tag_id: HM-301
+  description: Air humidity
+  equipment: Blower intake
+  dtype: float
+  unit: g/Nm3
+  range: 0-40
+  sampling: 300 s
+  source: DCS
+  stale_timeout_s: 3600
+  required_stage: BLOW
+  calibration: 12 months
+  delay_s: 0
+  required: false
+- tag_id: NI-301
+  description: Active tuyeres
+  equipment: Tuyere line
+  dtype: int
+  unit: '-'
+  range: 0-80
+  sampling: event
+  source: Operator / puncher
+  stale_timeout_s: 3600
+  required_stage: BLOW
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: XI-301
+  description: Blower running
+  equipment: Blower
+  dtype: bool
+  unit: '-'
+  range: 0-1
+  sampling: 1 s
+  source: PLC status
+  stale_timeout_s: 10
+  required_stage: BLOW
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: XE-305
+  description: Tuyere punch event
+  equipment: Puncher
+  dtype: event
+  unit: '-'
+  range: ''
+  sampling: event
+  source: PLC status
+  stale_timeout_s: 0
+  required_stage: BLOW
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: ZI-401
+  description: Tilt position
+  equipment: Drive
+  dtype: float
+  unit: deg
+  range: -120-120
+  sampling: 1 s
+  source: PLC status
+  stale_timeout_s: 10
+  required_stage: all
+  calibration: 3 months
+  delay_s: 0
+  required: true
+- tag_id: XI-402
+  description: Operating stage
+  equipment: Sequencer
+  dtype: str
+  unit: '-'
+  range: ''
+  sampling: event
+  source: PLC status
+  stale_timeout_s: 10
+  required_stage: all
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: TI-401
+  description: Bath temperature
+  equipment: Tuyere pyrometer
+  dtype: float
+  unit: K
+  range: 1323-1673
+  sampling: 300 s
+  source: Pyrometer
+  stale_timeout_s: 1800
+  required_stage: BLOW
+  calibration: weekly
+  delay_s: 5
+  required: true
+- tag_id: TI-402
+  description: Shell temperature
+  equipment: Shell scanner
+  dtype: float
+  unit: K
+  range: 300-700
+  sampling: 60 s
+  source: IR scanner
+  stale_timeout_s: 600
+  required_stage: all
+  calibration: 6 months
+  delay_s: 0
+  required: false
+- tag_id: WI-403
+  description: Slag ladle mass
+  equipment: Slag scale
+  dtype: float
+  unit: kg
+  range: 0-60000
+  sampling: event
+  source: Scale
+  stale_timeout_s: 3600
+  required_stage: SKIM
+  calibration: 6 months
+  delay_s: 0
+  required: true
+- tag_id: WI-404
+  description: Blister ladle mass
+  equipment: Tap scale
+  dtype: float
+  unit: kg
+  range: 0-120000
+  sampling: event
+  source: Scale
+  stale_timeout_s: 3600
+  required_stage: BLISTER_TAP
+  calibration: 6 months
+  delay_s: 0
+  required: true
+- tag_id: AI-501
+  description: Slag total Fe
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 20-60
+  sampling: sample
+  source: LIMS / XRF
+  stale_timeout_s: 7200
+  required_stage: SKIM
+  calibration: CRM weekly
+  delay_s: 900
+  required: true
+- tag_id: AI-502
+  description: Slag Fe3O4
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 0-60
+  sampling: sample
+  source: Magnetic balance
+  stale_timeout_s: 7200
+  required_stage: SKIM
+  calibration: weekly
+  delay_s: 900
+  required: true
+- tag_id: AI-503
+  description: Slag SiO2
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 10-45
+  sampling: sample
+  source: LIMS / XRF
+  stale_timeout_s: 7200
+  required_stage: SKIM
+  calibration: CRM weekly
+  delay_s: 900
+  required: true
+- tag_id: AI-504
+  description: Slag Cu
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 0-20
+  sampling: sample
+  source: LIMS / XRF
+  stale_timeout_s: 7200
+  required_stage: SKIM
+  calibration: CRM weekly
+  delay_s: 900
+  required: true
+- tag_id: AI-505
+  description: Blister S
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 0-1.5
+  sampling: sample
+  source: Combustion
+  stale_timeout_s: 3600
+  required_stage: ENDPOINT_HOLD
+  calibration: daily
+  delay_s: 600
+  required: false
+- tag_id: AI-506
+  description: Blister O
+  equipment: Laboratory
+  dtype: float
+  unit: wt%
+  range: 0-2
+  sampling: sample
+  source: Inert fusion
+  stale_timeout_s: 3600
+  required_stage: ENDPOINT_HOLD
+  calibration: daily
+  delay_s: 600
+  required: false
+- tag_id: AI-601
+  description: Hood SO2 (wet)
+  equipment: Primary hood
+  dtype: float
+  unit: vol%
+  range: 0-20
+  sampling: 5 s
+  source: NDIR
+  stale_timeout_s: 60
+  required_stage: BLOW
+  calibration: weekly
+  delay_s: 30
+  required: true
+- tag_id: AI-602
+  description: Hood O2 (wet)
+  equipment: Primary hood
+  dtype: float
+  unit: vol%
+  range: 0-21
+  sampling: 5 s
+  source: Paramagnetic
+  stale_timeout_s: 60
+  required_stage: BLOW
+  calibration: weekly
+  delay_s: 30
+  required: true
+- tag_id: FI-601
+  description: Hood gas flow
+  equipment: Primary hood
+  dtype: float
+  unit: Nm3/min
+  range: 0-3000
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 2
+  required: true
+- tag_id: TI-601
+  description: Hood gas temperature
+  equipment: Primary hood
+  dtype: float
+  unit: K
+  range: 300-1500
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 60
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 5
+  required: true
+- tag_id: PI-601
+  description: Hood draft
+  equipment: Primary hood
+  dtype: float
+  unit: Pa
+  range: -500-100
+  sampling: 5 s
+  source: DCS
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: 6 months
+  delay_s: 1
+  required: true
+- tag_id: XI-602
+  description: Hood in position
+  equipment: Primary hood
+  dtype: bool
+  unit: '-'
+  range: 0-1
+  sampling: 1 s
+  source: PLC status
+  stale_timeout_s: 10
+  required_stage: BLOW
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: XI-701
+  description: Acid-plant permissive
+  equipment: Acid plant
+  dtype: bool
+  unit: '-'
+  range: 0-1
+  sampling: 1 s
+  source: PLC status
+  stale_timeout_s: 10
+  required_stage: BLOW
+  calibration: n/a
+  delay_s: 0
+  required: true
+- tag_id: SI-603
+  description: Optical emission signal (optional)
+  equipment: Mouth spectrometer
+  dtype: float
+  unit: counts
+  range: 0-65535
+  sampling: 1 s
+  source: Spectrometer
+  stale_timeout_s: 30
+  required_stage: BLOW
+  calibration: monthly
+  delay_s: 1
+  required: false
+- tag_id: XI-801
+  description: Anode furnace ready
+  equipment: Anode furnace
+  dtype: bool
+  unit: '-'
+  range: 0-1
+  sampling: 60 s
+  source: MES
+  stale_timeout_s: 600
+  required_stage: BLISTER_TAP
+  calibration: n/a
+  delay_s: 0
+  required: false
+- tag_id: NT-901
+  description: Operator note
+  equipment: Control room
+  dtype: str
+  unit: '-'
+  range: ''
+  sampling: event
+  source: MES
+  stale_timeout_s: 0
+  required_stage: all
+  calibration: n/a
+  delay_s: 0
+  required: false

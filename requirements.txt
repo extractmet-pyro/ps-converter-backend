@@ -1,0 +1,12 @@
+# Runtime only. Install with: pip install -r requirements.txt -c constraints.txt
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+numpy
+scipy
+SQLAlchemy
+psycopg[binary]
+PyJWT[crypto]
+PyYAML
+openpyxl

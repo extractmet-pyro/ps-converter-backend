@@ -1,0 +1,220 @@
+{
+ "$defs": {
+  "Param": {
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "title": "Value",
+     "type": "number"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "provenance": {
+     "enum": [
+      "measured",
+      "literature",
+      "fitted",
+      "illustrative"
+     ],
+     "title": "Provenance",
+     "type": "string"
+    },
+    "source": {
+     "default": "",
+     "title": "Source",
+     "type": "string"
+    },
+    "min": {
+     "title": "Min",
+     "type": "number"
+    },
+    "max": {
+     "title": "Max",
+     "type": "number"
+    },
+    "uncertainty_pct": {
+     "default": 20.0,
+     "title": "Uncertainty Pct",
+     "type": "number"
+    },
+    "status": {
+     "default": "demo-unapproved",
+     "enum": [
+      "demo-unapproved",
+      "plant-approved",
+      "calibrated"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "effective": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Effective"
+    },
+    "critical": {
+     "default": false,
+     "title": "Critical",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "value",
+    "unit",
+    "provenance",
+    "min",
+    "max"
+   ],
+   "title": "Param",
+   "type": "object"
+  },
+  "Profile": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "synthetic": {
+     "title": "Synthetic",
+     "type": "boolean"
+    },
+    "approved": {
+     "title": "Approved",
+     "type": "boolean"
+    },
+    "revision": {
+     "title": "Revision",
+     "type": "string"
+    },
+    "effective": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Effective"
+    }
+   },
+   "required": [
+    "name",
+    "synthetic",
+    "approved",
+    "revision"
+   ],
+   "title": "Profile",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "profile": {
+   "$ref": "#/$defs/Profile"
+  },
+  "geometry": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Geometry",
+   "type": "object"
+  },
+  "thermal": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Thermal",
+   "type": "object"
+  },
+  "blast": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Blast",
+   "type": "object"
+  },
+  "density": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Density",
+   "type": "object"
+  },
+  "kinetics": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Kinetics",
+   "type": "object"
+  },
+  "numerics": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Numerics",
+   "type": "object"
+  },
+  "targets": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Param"
+   },
+   "title": "Targets",
+   "type": "object"
+  },
+  "stage_tilt_deg": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Stage Tilt Deg",
+   "type": "object"
+  },
+  "stage_duration_s": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Stage Duration S",
+   "type": "object"
+  },
+  "default_policy": {
+   "additionalProperties": true,
+   "title": "Default Policy",
+   "type": "object"
+  },
+  "default_recipe": {
+   "items": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "title": "Default Recipe",
+   "type": "array"
+  }
+ },
+ "required": [
+  "profile",
+  "geometry",
+  "thermal",
+  "blast",
+  "density",
+  "kinetics",
+  "numerics",
+  "targets",
+  "stage_tilt_deg",
+  "stage_duration_s",
+  "default_policy",
+  "default_recipe"
+ ],
+ "title": "PlantConfig",
+ "type": "object"
+}

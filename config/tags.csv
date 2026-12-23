@@ -1,0 +1,42 @@
+tag_id,description,equipment,dtype,unit,range,sampling,source,stale_timeout_s,required_stage,calibration,delay_s,required,alias,synthetic_tag
+BATCH_ID,Batch identifier,Converter,str,-,,event,MES,60,all,n/a,0,yes,,true
+LADLE_ID,Matte ladle identifier,Ladle crane,str,-,,event,MES,60,MATTE_CHARGE,n/a,0,yes,,true
+WI-101,Net matte mass per ladle,Ladle crane scale,float,kg,0-60000,event,Scale,60,MATTE_CHARGE,6 months,0,yes,,true
+TI-101,Matte temperature at charge,Ladle,float,K,1373-1623,event,Dip thermocouple,900,MATTE_CHARGE,per dip,0,yes,,true
+AI-101A,Matte Cu assay,Laboratory,float,wt%,30-80,sample,LIMS,3600,MATTE_CHARGE,CRM weekly,720,yes,,true
+AI-101B,Matte Fe assay,Laboratory,float,wt%,0-45,sample,LIMS,3600,all,CRM weekly,720,yes,,true
+AI-101C,Matte S assay,Laboratory,float,wt%,15-30,sample,LIMS,3600,MATTE_CHARGE,CRM weekly,720,yes,,true
+WI-201,Silica flux rate,Flux belt,float,kg/min,0-300,5 s,Belt scale,60,SLAG_BLOW,3 months,0,yes,,true
+AI-201,Flux SiO2 assay,Laboratory,float,wt%,60-99,lot,LIMS,604800,SLAG_BLOW,CRM weekly,0,yes,,true
+WI-202,Coolant / returns rate,Coolant feeder,float,kg/min,0-450,5 s,Belt scale,60,BLOW,3 months,0,yes,,true
+FI-301,"Blast air flow (dry, 273.15 K, 101325 Pa)",Blower,float,Nm3/min,0-900,5 s,DCS,30,BLOW,6 months,2,yes,,true
+FI-302,Added industrial oxygen flow,Oxygen plant,float,Nm3/min,0-120,5 s,DCS,30,BLOW,6 months,2,yes,,true
+AI-302,Industrial oxygen purity,Oxygen plant,float,mol frac,0.85-1,60 s,DCS,600,BLOW,3 months,10,yes,,true
+PI-301,Blast pressure (gauge),Bustle main,float,kPa,0-200,5 s,DCS,30,BLOW,6 months,1,yes,,true
+TI-301,Blast temperature,Bustle main,float,K,280-600,30 s,DCS,120,BLOW,12 months,5,yes,,true
+HM-301,Air humidity,Blower intake,float,g/Nm3,0-40,300 s,DCS,3600,BLOW,12 months,0,no,,true
+NI-301,Active tuyeres,Tuyere line,int,-,0-80,event,Operator / puncher,3600,BLOW,n/a,0,yes,,true
+XI-301,Blower running,Blower,bool,-,0-1,1 s,PLC status,10,BLOW,n/a,0,yes,,true
+XE-305,Tuyere punch event,Puncher,event,-,,event,PLC status,0,BLOW,n/a,0,yes,,true
+ZI-401,Tilt position,Drive,float,deg,-120-120,1 s,PLC status,10,all,3 months,0,yes,,true
+XI-402,Operating stage,Sequencer,str,-,,event,PLC status,10,all,n/a,0,yes,,true
+TI-401,Bath temperature,Tuyere pyrometer,float,K,1323-1673,300 s,Pyrometer,1800,BLOW,weekly,5,yes,,true
+TI-402,Shell temperature,Shell scanner,float,K,300-700,60 s,IR scanner,600,all,6 months,0,no,,true
+WI-403,Slag ladle mass,Slag scale,float,kg,0-60000,event,Scale,3600,SKIM,6 months,0,yes,,true
+WI-404,Blister ladle mass,Tap scale,float,kg,0-120000,event,Scale,3600,BLISTER_TAP,6 months,0,yes,,true
+AI-501,Slag total Fe,Laboratory,float,wt%,20-60,sample,LIMS / XRF,7200,SKIM,CRM weekly,900,yes,,true
+AI-502,Slag Fe3O4,Laboratory,float,wt%,0-60,sample,Magnetic balance,7200,SKIM,weekly,900,yes,,true
+AI-503,Slag SiO2,Laboratory,float,wt%,10-45,sample,LIMS / XRF,7200,SKIM,CRM weekly,900,yes,,true
+AI-504,Slag Cu,Laboratory,float,wt%,0-20,sample,LIMS / XRF,7200,SKIM,CRM weekly,900,yes,,true
+AI-505,Blister S,Laboratory,float,wt%,0-1.5,sample,Combustion,3600,ENDPOINT_HOLD,daily,600,no,,true
+AI-506,Blister O,Laboratory,float,wt%,0-2,sample,Inert fusion,3600,ENDPOINT_HOLD,daily,600,no,,true
+AI-601,Hood SO2 (wet),Primary hood,float,vol%,0-20,5 s,NDIR,60,BLOW,weekly,30,yes,,true
+AI-602,Hood O2 (wet),Primary hood,float,vol%,0-21,5 s,Paramagnetic,60,BLOW,weekly,30,yes,,true
+FI-601,Hood gas flow,Primary hood,float,Nm3/min,0-3000,5 s,DCS,30,BLOW,6 months,2,yes,,true
+TI-601,Hood gas temperature,Primary hood,float,K,300-1500,5 s,DCS,60,BLOW,6 months,5,yes,,true
+PI-601,Hood draft,Primary hood,float,Pa,-500-100,5 s,DCS,30,BLOW,6 months,1,yes,,true
+XI-602,Hood in position,Primary hood,bool,-,0-1,1 s,PLC status,10,BLOW,n/a,0,yes,,true
+XI-701,Acid-plant permissive,Acid plant,bool,-,0-1,1 s,PLC status,10,BLOW,n/a,0,yes,,true
+SI-603,Optical emission signal (optional),Mouth spectrometer,float,counts,0-65535,1 s,Spectrometer,30,BLOW,monthly,1,no,,true
+XI-801,Anode furnace ready,Anode furnace,bool,-,0-1,60 s,MES,600,BLISTER_TAP,n/a,0,no,,true
+NT-901,Operator note,Control room,str,-,,event,MES,0,all,n/a,0,no,,true

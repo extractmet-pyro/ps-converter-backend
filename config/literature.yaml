@@ -1,0 +1,42 @@
+# Published values used to check the model. access: full = paper read in full; extract = abstract, search extract or patent text only.
+checked: '2026-12-22'
+sources:
+  lennartsson: {cite: 'Lennartsson A., Licentiate thesis, Luleå University of Technology, 2013', url: 'https://www.diva-portal.org/smash/get/diva2:998911/FULLTEXT01.pdf', access: full}
+  rebolledo: {cite: 'Rebolledo S. et al., Molten Slags, Fluxes and Salts 2000, paper 168', url: 'https://www.pyro.co.za/MoltenSlags2000/pdfs/168.pdf', access: full}
+  manriquez: {cite: 'Manríquez et al., Chem. Eng. Trans. 57 (2017) 1255-1260', url: 'https://www.cetjournal.it/index.php/cet/article/view/CET1757210', access: full}
+  tan: {cite: 'Tan P., PS Converting Centennial, TMS 2009, 273-295', url: 'https://www.researchgate.net/publication/289619245_Applications_of_thermo-chemical_and_thermo-physical_modeling_in_the_copper_converter_industries', access: extract}
+  aminizadeh: {cite: 'Aminizadeh and Mansouri, Proc. IMechE E 221 (2007) 129-138', url: 'https://doi.org/10.1243/09544089JPME118', access: extract}
+  cardona: {cite: 'Cardona N. et al., JOM 64 (2012) 546-550', url: 'https://doi.org/10.1007/s11837-012-0329-x', access: extract}
+  ms169: {cite: 'Copper content of slag in a PS converter, Molten Slags 2000, paper 169', url: 'https://www.pyro.co.za/MoltenSlags2000/pdfs/169.pdf', access: extract}
+  emc: {cite: 'Schlesinger, Davenport et al., Extractive Metallurgy of Copper, ch. 8-9', url: 'https://www.sciencedirect.com/book/monograph/9780128218754/extractive-metallurgy-of-copper', access: extract}
+  bustos: {cite: 'Bustos, Brimacombe and Richards, Can. Metall. Q. 27 (1988) 7-21, read through a secondary extract', url: 'https://doi.org/10.1179/cmq.1988.27.1.7', access: extract}
+  aguilera: {cite: 'Aguilera et al., Int. J. Mod. Nonlinear Theory Appl., 2014', url: 'https://file.scirp.org/Html/6-2340157_52821.htm', access: extract}
+  viscosity: {cite: 'Fayalite slag viscosity, Metall. Mater. Trans. B, 2025', url: 'https://doi.org/10.1007/s11663-025-03828-w', access: extract}
+ranges:
+  - {key: eta_slag, name: 'O2 uptake, slag blow', unit: '%', low: 90, high: 95, src: [lennartsson, tan], note: 'Plant estimates and model assumptions'}
+  - {key: eta_copper, name: 'O2 uptake, copper blow', unit: '%', low: 75, high: 90, src: [lennartsson, tan, aminizadeh], note: 'Plant estimate and model assumptions'}
+  - {key: blister_s, name: 'Blister S', unit: 'wt%', low: 0.01, high: 0.03, src: [lennartsson, emc], note: '0.023 at the plant cycle'}
+  - {key: blister_o, name: 'Blister O', unit: 'wt%', low: 0.3, high: 0.5, src: [emc], note: 'Textbook'}
+  - {key: fe_sio2, name: 'Fe/SiO2 of skimmed slag', unit: '-', low: 1.4, high: 2.5, src: [cardona, rebolledo], note: 'Practice range; 1.6-1.8 is one optimum and one plant ran near 1.04'}
+  - {key: fe3o4, name: 'Fe3O4 in skimmed slag', unit: 'wt%', low: 13.0, high: 25.4, src: [tan], note: 'Three plant samples'}
+  - {key: cu_slag, name: 'Cu in slag-blow slag', unit: 'wt%', low: 2.0, high: 8.0, src: [ms169, lennartsson], note: '6.1 at the plant cycle'}
+  - {key: q_tuyere, name: 'Blast per open tuyere', unit: 'Nm3/min', low: 11.7, high: 15.7, src: [emc], note: 'Derived from survey blast and tuyere counts'}
+  - {key: blast, name: 'Blast rate', unit: 'Nm3/min', low: 600, high: 850, src: [emc, lennartsson], note: 'Large converters'}
+  - {key: enrichment, name: 'Blast O2', unit: '%', low: 21, high: 28, src: [emc], note: 'Conventional tuyeres'}
+  - {key: t_mean, name: 'Mean blowing temperature', unit: 'C', low: 1180, high: 1250, src: [cardona, emc], note: 'Advised and patent ranges'}
+  - {key: so2, name: 'SO2 after the hood, blowing', unit: 'vol%', low: 8, high: 10, src: [emc], note: 'After cooling and dust removal'}
+  - {key: mu_1250, name: 'Slag viscosity at 1250 C, no solids', unit: 'Pa s', low: 0.06, high: 0.10, src: [viscosity], note: 'About 0.08 for synthetic fayalite; band is plus or minus 25 %'}
+  - {key: dh_fes, name: 'Heat of FeS + 1.5 O2, 1500 K', unit: 'MJ/kmol', low: -485.5, high: -439.3, src: [manriquez], note: '-462.4 used in a CFD model, temperature not stated; band is plus or minus 5 %'}
+  - {key: dh_cu2s, name: 'Heat of Cu2S + O2, 1500 K', unit: 'MJ/kmol', low: -228.2, high: -206.4, src: [manriquez], note: '-217.3 used in a CFD model, temperature not stated; band is plus or minus 5 %'}
+plant_cycle:
+  source: lennartsson
+  name: 'Published charge 860, copper blow'
+  air_nm3: 208200
+  oxygen_nm3: 3127
+  rate_nm3min: 800
+  cold_t: 115
+  matte: [[165, 59], [103, 52], [51, 59], [57, 52]]
+  white_metal_pct: {Fe: 0.4, Cu: 75.9, S: 17.8}
+  blister_t: 322
+  blister_s_pct: 0.023
+unsupported: ['NTU exponents and activation energy', 'Path weights for Cu2S, FeO and dissolved oxygen', 'Magnetite, exchange, desulfurisation, flux and coolant rate constants', 'Resting entrainment and settling time', 'Activity coefficient of FeO', 'Magnetite solubility and liquidus', 'MgO solubility and wear rate', 'Brick conductivity and bath-side heat transfer', 'Hood capture and dust load', 'Heat and entropy of liquid Cu2S']

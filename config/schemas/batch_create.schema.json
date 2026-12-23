@@ -1,0 +1,234 @@
+{
+ "$defs": {
+  "MaterialIn": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "maxLength": 80,
+     "title": "Name",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "molten_matte",
+      "flux",
+      "coolant"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "assay_pct": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "Assay Pct",
+     "type": "object"
+    },
+    "moisture_pct": {
+     "default": 0.0,
+     "title": "Moisture Pct",
+     "type": "number"
+    },
+    "temperature_K": {
+     "anyOf": [
+      {
+       "maximum": 1650,
+       "minimum": 250,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Temperature K"
+    },
+    "lot": {
+     "default": "USER",
+     "maxLength": 40,
+     "title": "Lot",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "kind",
+    "assay_pct"
+   ],
+   "title": "MaterialIn",
+   "type": "object"
+  },
+  "PlantIn": {
+   "additionalProperties": false,
+   "properties": {
+    "util": {
+     "default": 1.0,
+     "maximum": 1.3,
+     "minimum": 0.6,
+     "title": "Util",
+     "type": "number"
+    },
+    "loss": {
+     "default": 1.0,
+     "maximum": 3.0,
+     "minimum": 0.4,
+     "title": "Loss",
+     "type": "number"
+    },
+    "hidden": {
+     "default": true,
+     "title": "Hidden",
+     "type": "boolean"
+    },
+    "noise": {
+     "default": true,
+     "title": "Noise",
+     "type": "boolean"
+    },
+    "fault": {
+     "anyOf": [
+      {
+       "enum": [
+        "analyser_drift",
+        "analyser_failed",
+        "pyrometer_failed"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fault"
+    }
+   },
+   "title": "PlantIn",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "name": {
+   "default": "Batch",
+   "maxLength": 120,
+   "title": "Name",
+   "type": "string"
+  },
+  "mode": {
+   "default": "SIMULATION",
+   "enum": [
+    "SIMULATION",
+    "REPLAY",
+    "SHADOW"
+   ],
+   "title": "Mode",
+   "type": "string"
+  },
+  "scenario": {
+   "anyOf": [
+    {
+     "maxLength": 40,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Scenario"
+  },
+  "preset": {
+   "anyOf": [
+    {
+     "maxLength": 20,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Preset"
+  },
+  "overrides": {
+   "additionalProperties": {
+    "additionalProperties": {
+     "type": "number"
+    },
+    "type": "object"
+   },
+   "default": {},
+   "title": "Overrides",
+   "type": "object"
+  },
+  "recipe": {
+   "anyOf": [
+    {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Recipe"
+  },
+  "materials": {
+   "additionalProperties": {
+    "$ref": "#/$defs/MaterialIn"
+   },
+   "default": {},
+   "title": "Materials",
+   "type": "object"
+  },
+  "policy": {
+   "additionalProperties": true,
+   "default": {},
+   "title": "Policy",
+   "type": "object"
+  },
+  "plant": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/PlantIn"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "seed": {
+   "default": 7,
+   "maximum": 2147483647,
+   "minimum": 0,
+   "title": "Seed",
+   "type": "integer"
+  },
+  "auto": {
+   "default": true,
+   "title": "Auto",
+   "type": "boolean"
+  },
+  "replay_csv": {
+   "anyOf": [
+    {
+     "maxLength": 5000000,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Replay Csv"
+  }
+ },
+ "title": "BatchIn",
+ "type": "object"
+}

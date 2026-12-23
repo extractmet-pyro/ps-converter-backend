@@ -1,0 +1,7 @@
+# Runtime plus tests, training and calibration tools
+-r requirements.txt
+pytest
+hypothesis
+httpx
+pandas
+scikit-learn

@@ -1,0 +1,8 @@
+{
+ "synthetic": true,
+ "seed": 20260101,
+ "batches": 60,
+ "rows": 22896,
+ "label": "ln of hidden uptake multiplier (ground truth)",
+ "noise": "SO2 0.18 vol%, O2 0.25 vol%, T 6 K every 5 min, Fe assay 0.20 wt% released after 12 min"
+}

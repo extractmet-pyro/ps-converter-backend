@@ -1,0 +1,126 @@
+{
+ "synthetic": true,
+ "held_out_batches": [
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "decision_points": 280,
+ "balance_residual_pct_max": 1.0405234387336372e-11,
+ "ml_active_fraction": 0.9214285714285714,
+ "methods": {
+  "physics": {
+   "COPPER_BLOW": {
+    "n": 210,
+    "mae_min": 11.978095238095232,
+    "rmse_min": 13.744282505365694,
+    "bias_min": -11.954285714285708,
+    "within10_precision": 0.8333333333333334,
+    "within10_recall": 1.0
+   },
+   "SLAG_BLOW": {
+    "n": 69,
+    "mae_min": 1.256038647342995,
+    "rmse_min": 1.6285496348111341,
+    "bias_min": -0.8695652173913042,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   },
+   "ALL": {
+    "n": 279,
+    "mae_min": 9.326403823178014,
+    "rmse_min": 11.95168189500851,
+    "bias_min": -9.212903225806446,
+    "within10_precision": 0.9259259259259259,
+    "within10_recall": 1.0
+   }
+  },
+  "ml_only": {
+   "COPPER_BLOW": {
+    "n": 211,
+    "mae_min": 4.753492793027268,
+    "rmse_min": 7.268576372477794,
+    "bias_min": 0.39654471790764245,
+    "within10_precision": 0.9090909090909091,
+    "within10_recall": 1.0
+   },
+   "SLAG_BLOW": {
+    "n": 69,
+    "mae_min": 3.975744350949397,
+    "rmse_min": 5.055191722815042,
+    "bias_min": 2.09881482838443,
+    "within10_precision": 1.0,
+    "within10_recall": 0.6666666666666666
+   },
+   "ALL": {
+    "n": 280,
+    "mae_min": 4.561833355515221,
+    "rmse_min": 6.790457378680993,
+    "bias_min": 0.8160327094179938,
+    "within10_precision": 0.9523809523809523,
+    "within10_recall": 0.8
+   }
+  },
+  "hybrid": {
+   "COPPER_BLOW": {
+    "n": 210,
+    "mae_min": 4.006825396825393,
+    "rmse_min": 6.886007205782985,
+    "bias_min": -3.9547619047619005,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   },
+   "SLAG_BLOW": {
+    "n": 69,
+    "mae_min": 1.1545893719806761,
+    "rmse_min": 1.4479704270073759,
+    "bias_min": -0.7439613526570048,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   },
+   "ALL": {
+    "n": 279,
+    "mae_min": 3.3014336917562694,
+    "rmse_min": 6.017375279710394,
+    "bias_min": -3.1606929510155277,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   }
+  },
+  "estimator": {
+   "COPPER_BLOW": {
+    "n": 210,
+    "mae_min": 3.9782539682539673,
+    "rmse_min": 7.043778822891877,
+    "bias_min": -3.6919047619047554,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   },
+   "SLAG_BLOW": {
+    "n": 69,
+    "mae_min": 0.971014492753623,
+    "rmse_min": 1.1984961053978376,
+    "bias_min": -0.434782608695652,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   },
+   "ALL": {
+    "n": 279,
+    "mae_min": 3.2345280764635604,
+    "rmse_min": 6.140010196170689,
+    "bias_min": -2.886379928315407,
+    "within10_precision": 1.0,
+    "within10_recall": 1.0
+   }
+  }
+ }
+}
